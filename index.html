@@ -1,0 +1,533 @@
+<html lang="bn">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>HSC Success Mission 2026 - Victory Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Outfit:wght@400;700;900&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --accent: #facc15;
+            --bg-color: #fffef0; /* Warm Yellowish White */
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #0f172a;
+            --text-sub: #1e293b;
+            --border-color: rgba(255, 255, 255, 1);
+            --box-bg: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f172a;
+                --card-bg: rgba(30, 41, 59, 0.95);
+                --text-main: #f1f5f9;
+                --text-sub: #cbd5e1;
+                --border-color: rgba(255, 255, 255, 0.1);
+                --box-bg: rgba(15, 23, 42, 0.5);
+            }
+            .bg-canvas {
+                background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.1) 1px, transparent 0) !important;
+            }
+            .text-slate-900 { color: #f1f5f9 !important; }
+            .text-slate-800 { color: #e2e8f0 !important; }
+            .text-slate-600 { color: #94a3b8 !important; }
+            .bg-white\/90 { background-color: rgba(30, 41, 59, 0.9) !important; border-color: rgba(255,255,255,0.1) !important; }
+            .bg-white\/80 { background-color: rgba(30, 41, 59, 0.9) !important; border-color: rgba(255,255,255,0.1) !important; }
+            .bg-slate-50\/80 { background-color: rgba(15, 23, 42, 0.6) !important; border-color: rgba(255,255,255,0.05) !important; }
+            .rotating-border-box::before {
+                background: conic-gradient(transparent 20%, #ef4444 100%) !important;
+            }
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+        .font-outfit { font-family: 'Outfit', sans-serif; }
+
+        /* Original Yellow Dot Pattern Background */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(250, 204, 21, 0.15) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+
+        .flower-rain {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .mission-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 3.5rem;
+            box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.15);
+            max-width: 950px;
+            margin: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        @property --angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .rotating-border-box {
+            position: relative;
+            z-index: 1;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .rotating-border-box::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--card-bg);
+            border-radius: 0.8rem;
+            z-index: -1;
+        }
+
+        .rotating-border-box::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(transparent 50%, #ef4444 100%);
+            animation: rotate 3s linear infinite;
+            z-index: -2;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .text-glow-red {
+            color: #ef4444;
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+            font-weight: 900;
+        }
+
+        .share-btn-gradient {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.4);
+        }
+        .share-btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 32px -8px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Dot Animation Styles */
+        .dot {
+            height: 6px;
+            width: 6px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.5s ease;
+        }
+        .dot.active {
+            width: 24px;
+            background-color: #2563eb;
+            border-radius: 99px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .dot { background-color: #475569; }
+            .dot.active { background-color: #3b82f6; }
+        }
+
+        @media (max-width: 768px) {
+            .mission-card { border-radius: 2.5rem; padding: 2rem; }
+            #day-title { font-size: 6rem; }
+            .circle-wrapper { transform: scale(0.85); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-yellow-200 selection:text-yellow-900">
+    <div class="bg-canvas"></div>
+
+    <nav class="fixed top-0 w-full z-[1100] px-4 md:px-6 py-4 no-print">
+        <div class="max-w-6xl mx-auto flex justify-between items-center bg-white/80 backdrop-blur-2xl rounded-3xl px-5 py-3 shadow-xl border border-white/40">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-yellow-400 text-white flex items-center justify-center shadow-lg">
+                    <span class="material-symbols-outlined text-xl font-bold">military_tech</span>
+                </div>
+                <div>
+                    <h1 class="text-xs font-black font-outfit uppercase tracking-tighter text-slate-900">MISSION 2026</h1>
+                    <div class="flex items-center gap-3 mt-1.5">
+                        <p class="text-[11px] font-bold text-blue-600 uppercase tracking-widest" id="dynamic-greet">শুভ সকাল!</p>
+                        <div class="bg-blue-100/50 dark:bg-blue-900/30 px-3 py-1 rounded-md border border-blue-200/50 min-w-[85px] text-center">
+                            <p class="text-xs font-black font-outfit text-blue-600 leading-none tracking-wider" id="mini-clock">00:00:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-black uppercase tracking-widest opacity-40 italic" id="nav-date-bn">লোডিং...</p>
+                </div>
+                <button class="share-btn-gradient text-white px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2" onclick="shareToWeb()">
+                    <span class="material-symbols-outlined text-lg">share</span> <span class="hidden md:inline">শেয়ার</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 md:pt-40 pb-20 px-4 md:px-6 max-w-6xl mx-auto space-y-12">
+        <!-- Main Dashboard Card -->
+        <div class="mission-card p-8 md:p-16 text-center md:text-left relative overflow-hidden" id="card-capture">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
+                <div class="flex-1 space-y-8 w-full">
+                    <div class="flex justify-center md:justify-start">
+                        <!-- Yellow Badge Restored -->
+                        <div class="inline-flex items-center gap-3 bg-yellow-400/10 text-yellow-700 border border-yellow-200 px-5 py-1.5 rounded-full">
+                            <span class="material-symbols-outlined text-[10px] font-bold">verified</span>
+                            <span class="text-[9px] font-black uppercase tracking-[0.4em]">HSC 2026 MISSION</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-[6rem] sm:text-[9rem] md:text-[12rem] font-black font-outfit leading-[0.85] tracking-tighter text-slate-900" id="day-title">Day 1</h2>
+                        
+                        <!-- Dynamic Status with Rotating Red Border -->
+                        <div class="mt-8 inline-block rotating-border-box p-[3px] w-full md:w-auto">
+                            <div class="px-6 py-5 rounded-xl relative z-10 w-full md:min-w-[450px]">
+                                <p class="text-xl md:text-3xl font-bold text-teal-600 leading-tight" id="status-msg">আপনার এইচএসসি ২৬ বিজয়ের যাত্রা শুরু হলো।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center md:justify-start pt-2">
+                        <div class="bg-slate-50/80 border border-slate-100 p-6 rounded-[2.5rem] inline-flex items-center gap-5 shadow-sm w-full md:w-auto">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-2xl">event_available</span>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-lg font-black text-slate-800" id="hero-date">Loading...</p>
+                                <p class="text-[9px] font-black uppercase tracking-widest opacity-30">Exam Timeline</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Circular Progress -->
+                <div class="circle-wrapper relative flex items-center justify-center shrink-0 p-4">
+                    <svg class="w-72 h-72 md:w-80 md:h-80 relative z-10">
+                        <circle class="text-slate-100/50" cx="50%" cy="50%" fill="transparent" r="135" stroke="currentColor" stroke-width="22"></circle>
+                        <circle class="progress-ring__circle text-blue-600" cx="50%" cy="50%" fill="transparent" id="progress-circle" r="135" stroke="currentColor" stroke-dasharray="848.23" stroke-dashoffset="848.23" stroke-linecap="round" stroke-width="22"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center z-20">
+                        <h3 class="text-8xl md:text-9xl font-black font-outfit text-slate-800 leading-none" id="rem-days">0</h3>
+                        <p class="text-xs md:text-sm font-black uppercase tracking-[0.4em] text-glow-red mt-2">Days Left</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Watermark -->
+            <div class="absolute bottom-8 right-12 opacity-10 hidden md:block">
+                <p class="text-[9px] font-black font-outfit uppercase tracking-widest">HSC 2026 Victory</p>
+            </div>
+        </div>
+
+        <!-- Enhanced Motivation Section with Header & Dots (Yellow Theme) -->
+        <div class="max-w-[950px] mx-auto">
+            <!-- Header for Motivation -->
+            <div class="flex items-center gap-2 mb-4 px-4 opacity-70">
+                <span class="material-symbols-outlined text-yellow-600">menu_book</span>
+                <p class="text-xs font-black text-slate-500 uppercase tracking-widest">Daily Wisdom</p>
+            </div>
+            
+            <div class="bg-white/90 rounded-[3rem] p-10 md:p-14 shadow-2xl border border-white/60 flex flex-col items-center text-center gap-8 relative overflow-hidden backdrop-blur-xl">
+                <!-- Icon (Restored Yellow Style) -->
+                <div class="w-16 h-16 rounded-[1.5rem] bg-yellow-400 text-white flex items-center justify-center shrink-0 shadow-xl transition-transform hover:rotate-12">
+                    <span class="material-symbols-outlined text-4xl font-bold">lightbulb</span>
+                </div>
+                
+                <!-- Text -->
+                <div class="min-h-[120px] flex flex-col justify-center max-w-2xl">
+                    <div class="transition-all duration-700" id="quote-wrapper">
+                        <p class="text-xl md:text-3xl font-bold italic text-slate-800 leading-normal" id="quote-text">"সাফল্যের মূল চাবিকাঠি হলো কাজ শুরু করা।"</p>
+                        <div class="flex items-center justify-center gap-3 mt-6">
+                            <div class="h-[2px] w-8 bg-blue-600 rounded-full"></div>
+                            <p class="text-[11px] font-black text-blue-600 uppercase tracking-widest" id="quote-author">এ পি জে আব্দুল কালাম</p>
+                            <div class="h-[2px] w-8 bg-blue-600 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination Dots (Indicator) -->
+                <div class="flex gap-2 mt-2" id="quote-dots">
+                    <!-- Dots will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-10 py-16 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-8 no-print mt-8">
+        <div class="flex items-center gap-6">
+            <div>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em]">HSC Mission 2026</p>
+                <p class="text-[8px] font-bold opacity-30 mt-0.5 uppercase tracking-widest">Victory Tracker Engine</p>
+            </div>
+        </div>
+        <div class="text-center md:text-right">
+            <p class="text-2xl font-black text-slate-800 tracking-tight">Developed by 
+                <!-- Name Style Restored to Your Preference -->
+                <a href="mailto:hossainrahad632@gmail.com" class="text-blue-600 underline decoration-yellow-400 hover:text-purple-600 transition-colors">Rahat Hossain</a>
+            </p>
+            <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mt-1">© 2026 HSC Success Mission. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const MISSION_CAP = 135;
+        const EXAM_DATE = new Date('2026-06-24'); 
+
+        // 30+ Motivational Quotes
+        const quotes = [
+            { text: "১.স্বপ্ন সত্যি করার আগে তোমাকে স্বপ্ন দেখতে হবে।", author: "এ পি জে আব্দুল কালাম" },
+            { text: "২.তোমার সময় সীমিত, তাই অন্যের জীবন যাপন করে তা নষ্ট করো না।", author: "স্টিভ জবস" },
+            { text: "৩.আমি ব্যর্থ হইনি। আমি কেবল ১০,০০০টি উপায় খুঁজে পেয়েছি যা কাজ করেনি।", author: "টমাস আলভা এডিসন" },
+            { text: "৪.ভবিষ্যত তাদেরই যারা তাদের স্বপ্নের সৌন্দর্যে বিশ্বাস করে।", author: "এলিনর রুজভেল্ট" },
+            { text: "৫.হাজার মাইলের যাত্রা একটি মাত্র পদক্ষেপ দিয়ে শুরু হয়।", author: "লাও জু" },
+            { text: "৬.শিক্ষা হলো সবচেয়ে শক্তিশালী অস্ত্র যা দিয়ে তুমি বিশ্বকে বদলে দিতে পারো।", author: "নেলসন ম্যান্ডেলা" },
+            { text: "৭.যদি তুমি উড়তে না পারো তবে দৌড়াও, যদি দৌড়াতে না পারো তবে হাঁটো।", author: "মার্টিন লুথার কিং জুনিয়র" },
+            { text: "৮.সাফল্য মানেই শেষ নয়, ব্যর্থতা মানেই মৃত্যু নয়; আসল হলো এগিয়ে যাওয়ার সাহস ধরে রাখা।", author: "উইনস্টন চার্চিল" },
+            { text: "৯.তুমি তোমার ভবিষ্যত পরিবর্তন করতে পারবে না, কিন্তু তোমার অভ্যাস পরিবর্তন করতে পারবে।", author: "এ পি জে আব্দুল কালাম" },
+            { text: "১০.কঠোর পরিশ্রমের কোনো বিকল্প নেই।", author: "থমাস এডিসন" },
+            { text: "১১.যে পরিশ্রম করে, তার জন্য কোনো কিছুই অসম্ভব নয়।", author: "আলেকজান্ডার দ্য গ্রেট" },
+            { text: "১২.অপেক্ষা করো না। সময় কখনো 'সঠিক' হবে না।", author: "নেপোলিয়ন হিল" },
+            { text: "১৩.তুমি যা হতে চাও, তা হওয়ার জন্য কখনো দেরি হয় না।", author: "জর্জ এলিয়ট" },
+            { text: "১৪.বিশ্বাস করো তুমি পারবে, তাহলেই অর্ধেক কাজ হয়ে গেল।", author: "থিওডোর রুজভেল্ট" },
+            { text: "১৫.তোমার মেধা থাকলেই হবে না, কঠোর পরিশ্রম দিয়ে তাকে শাণিত করতে হবে।", author: "ক্রিশ্চিয়ানো রোনালদো" },
+            { text: "১৬.পরাজিত হলে ভেঙে পড়ো না, কারণ এটি নতুন করে শুরু করার আরেকটি সুযোগ।", author: "হেনরি ফোর্ড" },
+            { text: "১৭.জ্ঞানের চেয়ে কল্পনাশক্তির গুরুত্ব বেশি।", author: "আলবার্ট আইনস্টাইন" },
+            { text: "১৮.ভালো করার উপায় হলো কাজটিকে ভালোবাসা।", author: "স্টিভ জবস" },
+            { text: "১৯.ঝুঁকি নাও। জিতলে নেতৃত্ব দেবে, হারলে গাইড করবে।", author: "স্বামী বিবেকানন্দ" },
+            { text: "২০.সূর্যের মতো দীপ্তিমান হতে চাইলে প্রথমে সূর্যের মতোই পুড়তে হবে।", author: "এ পি জে আব্দুল কালাম" },
+            { text: "২১.নিজেকে দুর্বল ভাবাই সবচেয়ে বড় পাপ।", author: "স্বামী বিবেকানন্দ" },
+            { text: "২২.প্রতিদিন নিজেকে ১% উন্নত করো, বছর শেষে তুমি ৩৬৫% উন্নত হবে।", author: "জেমস ক্লিয়ার" },
+            { text: "২৩.চেষ্টা এবং জেদ থাকলে সফলতা আসবেই।", author: "লিওনেল মেসি" },
+            { text: "২৪.ভাগ্য বলে কিছু নেই, সবই তোমার কর্মফল।", author: "গৌতম বুদ্ধ" },
+            { text: "২৫.তোমার আজকের পরিশ্রমই আগামীকালের হাসির কারণ হবে।", author: "সংগৃহীত" },
+            { text: "২৬.বই পড়ো, নিজেকে জানো, বিশ্বকে জয় করো।", author: "ঈশ্বরচন্দ্র বিদ্যাসাগর" },
+            { text: "২৭.ধৈর্য হলো সফলতার চাবিকাঠি।", author: "বিল গেটস" },
+            { text: "২৮.সফল হওয়ার জন্য তোমাকে আগে বিশ্বাস করতে হবে যে তুমি পারবে।", author: "মাইকেল জর্ডান" }
+        ];
+
+        let qIdx = 0;
+        let dayCounter = 1;
+
+        function init() {
+            calculateDates();
+            startClocks();
+            createQuoteDots();
+            cycleQuotes();
+            startEmojiRain();
+            
+            setTimeout(() => {
+                const pct = (dayCounter / MISSION_CAP) * 100;
+                animateRing(pct);
+            }, 800);
+        }
+
+        function createQuoteDots() {
+            const dotsContainer = document.getElementById('quote-dots');
+            // We'll show 5 dots that cycle visually to represent the carousel
+            for (let i = 0; i < 5; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === 0 ? 'active' : ''}`;
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function getStatusMessage(day) {
+            // Day 1 to 135 Detailed Mapping
+            if (day === 1) return "বিসমিল্লাহির রহমানির রহিম। HSC ২৬ এর বিজয়ের যাত্রা শুরু হলো আজ।";
+            if (day === 2) return "দ্বিতীয় দিন! রুটিন মেনে পড়াশোনা শুরু করে দাও।";
+            if (day === 3) return "৩ দিন শেষ! তোমার সিলেবাসের অবস্থা কী?";
+            if (day === 4) return "৪র্থ দিন! পড়ার গতি বাড়াতে হবে।";
+            if (day === 5) return "৫ম দিন! প্রথম সপ্তাহের চ্যালেঞ্জ নিতে প্রস্তুত?";
+            if (day === 6) return "৬ষ্ঠ দিন! কাল সপ্তাহ শেষ, রিভিশন প্ল্যান রেডি তো?";
+            
+            if (day === 7) return "অভিনন্দন! ১ম সপ্তাহ সফলভাবে সম্পন্ন। নিজের অগ্রগতি যাচাই করো।";
+            if (day === 14) return "২য় সপ্তাহ শেষ! তুমি এখন আগের চেয়ে অনেক বেশি ফোকাসড।";
+            if (day === 21) return "৩য় সপ্তাহ শেষ! পড়াশোনার গতি আরও বাড়াতে হবে।";
+            if (day === 28) return "৪র্থ সপ্তাহ শেষ! ১ মাস হতে চলল, কনফিডেন্স কেমন?";
+            if (day === 30) return "মিশন ১ মাস সম্পন্ন! এটি একটি বিশাল মাইলফলক। রিভিশন শুরু করো।";
+            
+            if (day === 35) return "৫ সপ্তাহ শেষ! কঠিন টপিকগুলো সহজ হতে শুরু করেছে?";
+            if (day === 42) return "৬ সপ্তাহ শেষ! ধারাবাহিকতা ধরে রাখাই আসল চ্যালেঞ্জ।";
+            if (day === 45) return "দেড় মাস পার! লক্ষ্য স্থির রেখে এগিয়ে চলো।";
+            if (day === 49) return "৭ সপ্তাহ শেষ! এখন তুমি একজন পুরোদস্তুর যোদ্ধার মতো।";
+            if (day === 56) return "৮ সপ্তাহ শেষ! দুই মাসের কাছাকাছি। প্রস্তুতি কেমন চলছে?";
+            if (day === 60) return "২ মাস সম্পন্ন! অবিশ্বাস্য! তুমি এখন অনেক অভিজ্ঞ।";
+            
+            if (day === 63) return "৯ সপ্তাহ শেষ! রিভিশন এবং নতুন পড়া—দুটোই ব্যালেন্স করো।";
+            if (day === 70) return "১০ সপ্তাহ শেষ! টেস্ট পেপার সমাধানের সময় এগিয়ে আসছে।";
+            if (day === 75) return "৭৫ দিন পার! অর্ধেক পথেরও বেশি শেষ। হাল ছেড়ো না।";
+            if (day === 77) return "১১ সপ্তাহ শেষ! নিজের দুর্বল জায়গাগুলো চিহ্নিত করে ফেলো।";
+            if (day === 84) return "১২ সপ্তাহ শেষ! ৩ মাসের খুব কাছে। তুমি দুর্দান্ত করছো!";
+            if (day === 90) return "৩ মাস সম্পন্ন! ফাইনাল প্রস্তুতির সময় শুরু হলো।";
+            
+            if (day === 91) return "৯১ তম দিন! এখন প্রতিটি ঘণ্টা অনেক মূল্যবান।";
+            if (day === 98) return "১৪ সপ্তাহ শেষ! মডেল টেস্ট দেওয়া শুরু করে দাও।";
+            if (day === 100) return "সেঞ্চুরি! ১০০ দিন পার! তুমি বিজয়ের খুব কাছে।";
+            if (day === 105) return "১০৫ দিন! শেষের শুরু। শরীরের যত্ন নাও আর পড়ো।";
+            if (day === 112) return "১৬ সপ্তাহ শেষ! রিভিশন, রিভিশন আর রিভিশন।";
+            if (day === 120) return "৪ মাস সম্পন্ন! আর মাত্র ১৫ দিন বাকি। সর্বোচ্চ শক্তি দিয়ে লড়ো।";
+            
+            if (day === 125) return "১২৫ দিন! শেষ মুহূর্তের প্রস্তুতি। টেনশন করবে না।";
+            if (day === 128) return "১২৮ দিন! সব ফর্মুলা আর সারাংশগুলো দেখে নাও।";
+            if (day === 130) return "১৩০ দিন! নিজের ওপর বিশ্বাস রাখো, তুমি প্রস্তুত।";
+            if (day === 133) return "১৩৩ দিন! আর মাত্র ২ দিন। শান্ত থাকো, প্রার্থনা করো।";
+            if (day === 134) return "১৩৪ দিন! আগামীকাল শেষ দিন। সবকিছু গুছিয়ে নাও।";
+            if (day === 135) return "১৩৫ দিন! মিশন কমপ্লিট! এখন বিজয়ী হওয়ার পালা। শুভকামনা!";
+
+            if (day > 135) return "মিশন সম্পন্ন! তুমি এখন পরীক্ষার জন্য সম্পূর্ণ প্রস্তুত।";
+
+            const dynamicAdvice = [
+                "আজকের পড়া আজকেই শেষ করো, কালকের জন্য রেখো না।",
+                "মোবাইল কম ব্যবহার করো, বইয়ের সাথে বন্ধুত্ব করো।",
+                "কঠিন বিষয়গুলো সকালে পড়ার চেষ্টা করো।",
+                "পর্যাপ্ত ঘুম আর পুষ্টিকর খাবার খুব জরুরি।",
+                "নিজের সাথে অন্যের তুলনা করো না, নিজের রেকর্ড নিজে ভাঙো।",
+                "লেখা সুন্দর করার চর্চা করো, পরীক্ষায় কাজে আসবে।",
+                "প্রতিটি অধ্যায় শেষে নিজের পরীক্ষা নিজে নাও।",
+                "হতাশ হবে না, মনে রেখো রাত যত গভীর, ভোর তত কাছে।"
+            ];
+            
+            return dynamicAdvice[day % dynamicAdvice.length];
+        }
+
+        function calculateDates() {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const diff = EXAM_DATE - today;
+            const rem = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            
+            const remDays = Math.max(0, rem);
+            dayCounter = Math.max(1, MISSION_CAP - remDays);
+
+            document.getElementById('day-title').innerText = `Day ${dayCounter}`;
+            document.getElementById('rem-days').innerText = remDays;
+            
+            document.getElementById('status-msg').innerText = getStatusMessage(dayCounter);
+            
+            const bnFull = today.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            const bnNav = today.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long' });
+            
+            document.getElementById('hero-date').innerText = bnFull;
+            document.getElementById('nav-date-bn').innerText = bnNav;
+        }
+
+        function animateRing(percent) {
+            const circle = document.getElementById('progress-circle');
+            const circumference = 2 * Math.PI * 135;
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = circumference - (percent / 100 * circumference);
+        }
+
+        function startClocks() {
+            const tick = () => {
+                const now = new Date();
+                document.getElementById('mini-clock').innerText = now.toLocaleTimeString('bn-BD', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+                
+                const hr = now.getHours();
+                const greetEl = document.getElementById('dynamic-greet');
+                if (hr >= 5 && hr < 12) greetEl.innerText = "শুভ সকাল ☕";
+                else if (hr >= 12 && hr < 16) greetEl.innerText = "শুভ দুপুর ☀️";
+                else if (hr >= 16 && hr < 20) greetEl.innerText = "শুভ বিকেল ⛅";
+                else greetEl.innerText = "শুভ রাত্রি 🌙";
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function cycleQuotes() {
+            const wrapper = document.getElementById('quote-wrapper');
+            const dots = document.getElementsByClassName('dot');
+            
+            const update = () => {
+                const q = quotes[qIdx];
+                
+                // Animate text out
+                wrapper.style.opacity = '0';
+                wrapper.style.transform = 'translateY(10px)';
+                
+                // Update dots visual
+                const activeDotIdx = qIdx % dots.length;
+                for(let d of dots) d.classList.remove('active');
+                dots[activeDotIdx].classList.add('active');
+
+                setTimeout(() => {
+                    document.getElementById('quote-text').innerText = `"${q.text}"`;
+                    document.getElementById('quote-author').innerText = `— ${q.author}`;
+                    wrapper.style.opacity = '1';
+                    wrapper.style.transform = 'translateY(0)';
+                    qIdx = (qIdx + 1) % quotes.length;
+                }, 400);
+            };
+            update();
+            setInterval(update, 7000);
+        }
+
+        function startEmojiRain() {
+            // Updated Emoji list as requested
+            const emojis = ['🍀', '🌺', '❄️', '💮', '☘️', '🌸'];
+            
+            setInterval(() => {
+                const f = document.createElement('div');
+                f.className = 'flower-rain';
+                f.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                f.style.left = Math.random() * 95 + 'vw';
+                f.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                f.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(f);
+                setTimeout(() => f.remove(), 8000);
+            }, 1500); 
+        }
+
+        async function shareToWeb() {
+            const captureArea = document.getElementById('card-capture');
+            const canvas = await html2canvas(captureArea, { 
+                scale: 2, 
+                backgroundColor: null,
+                useCORS: true
+            });
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `HSC26_Mission_Day_${dayCounter}.png`;
+            link.href = dataUrl;
+            link.click();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
